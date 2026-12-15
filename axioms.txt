@@ -1,0 +1,32 @@
+'RankSmoothingNOF.PersistentRank.blockTri_inv_and_preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankSmoothingNOF.PersistentRank.persistent_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankSmoothingNOF.PersistentRank.persistent_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankSmoothingNOF.PersistentRank.resetExp_rec' depends on axioms: [propext, Quot.sound]
+'RankSmoothingNOF.PersistentRank.reset_vs_persistent_exp_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankSmoothingNOF.PersistentRank.degree_majorant' depends on axioms: [propext, Quot.sound]
+'RankSmoothingNOF.PersistentRank.degree_exact_diff' depends on axioms: [propext, Quot.sound]
+'RankSmoothingNOF.PersistentRank.persistent_iterated_degree_savings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RankSmoothingNOF.SmoothingLadder.bernoulli_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankSmoothingNOF.SmoothingLadder.ratPow_archimedean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankSmoothingNOF.SmoothingLadder.pop_vertex_ladder_to_one_fifth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RankSmoothingNOF.SmoothingLadder.repeated_smoothing_ladder_and_chang_wall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RankSmoothingNOF.SmoothingLadder.chang_L4_floor_and_ghost_collapse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RankSmoothingNOF.SmoothingLadder.multi_zone_entropy_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankSmoothingNOF.NOFAndMahaney.cfl_nof_slices_corner_free' depends on axioms: [propext, Quot.sound]
+'RankSmoothingNOF.NOFAndMahaney.cfl_nof_lower_bound_and_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RankSmoothingNOF.NOFAndMahaney.nofProtocolFrom3APColoring' depends on axioms: [propext, Quot.sound]
+'RankSmoothingNOF.NOFAndMahaney.threeAPFree_to_cornerFree' depends on axioms: [propext, Quot.sound]
+'RankSmoothingNOF.NOFAndMahaney.mahaney_tally_quadratic_sparsity' depends on axioms: [propext, Quot.sound]
+'RankSmoothingNOF.NOFAndMahaney.effective_delta02_limit_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

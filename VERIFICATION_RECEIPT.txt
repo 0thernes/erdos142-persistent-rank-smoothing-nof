@@ -1,0 +1,43 @@
+=== MULTI-KERNEL VERIFICATION RECEIPT: RankSmoothingNOF ===
+Package: L:\Erdos 142\04_Research_Campaigns\10_HighStrangeness_Frontier\12_persistent_rank_smoothing_and_nof
+Toolchain: Lean 4.35.0 (C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin)
+[PASS] VerifyAxioms (-DwarningAsError=true): exit=0 (0.77s)
+'RankSmoothingNOF.PersistentRank.blockTri_inv_and_preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankSmoothingNOF.PersistentRank.persistent_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankSmoothingNOF.PersistentRank.persistent_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankSmoothingNOF.PersistentRank.resetExp_rec' depends on axioms: [propext, Quot.sound]
+'RankSmoothingNOF.PersistentRank.reset_vs_persistent_exp_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankSmoothingNOF.PersistentRank.degree_majorant' depends on axioms: [propext, Quot.sound]
+'RankSmoothingNOF.PersistentRank.degree_exact_diff' depends on axioms: [propext, Quot.sound]
+'RankSmoothingNOF.PersistentRank.persistent_iterated_degree_savings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RankSmoothingNOF.SmoothingLadder.bernoulli_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankSmoothingNOF.SmoothingLadder.ratPow_archimedean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankSmoothingNOF.SmoothingLadder.pop_vertex_ladder_to_one_fifth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RankSmoothingNOF.SmoothingLadder.repeated_smoothing_ladder_and_chang_wall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RankSmoothingNOF.SmoothingLadder.chang_L4_floor_and_ghost_collapse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RankSmoothingNOF.SmoothingLadder.multi_zone_entropy_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankSmoothingNOF.NOFAndMahaney.cfl_nof_slices_corner_free' depends on axioms: [propext, Quot.sound]
+'RankSmoothingNOF.NOFAndMahaney.cfl_nof_lower_bound_and_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RankSmoothingNOF.NOFAndMahaney.nofProtocolFrom3APColoring' depends on axioms: [propext, Quot.sound]
+'RankSmoothingNOF.NOFAndMahaney.threeAPFree_to_cornerFree' depends on axioms: [propext, Quot.sound]
+'RankSmoothingNOF.NOFAndMahaney.mahaney_tally_quadratic_sparsity' depends on axioms: [propext, Quot.sound]
+'RankSmoothingNOF.NOFAndMahaney.effective_delta02_limit_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[PASS] Palomar lean/Solution.lean (-DwarningAsError=true): exit=0 (0.80s)
+[PASS] leanchecker --fresh RankSmoothingNOF: exit=0 (42.04s)
+[PASS] leanexport (21,833,974 B in 1.72s) -> nanoda_bin 0.4.19 (Rust kernel, permitted=['propext', 'Classical.choice', 'Quot.sound']): exit=0 (2.33s)
+       nanoda output: Checked 4504 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+[PASS] Live negative tamper test: REJECTED as expected (exit=1, 0.82s): _tamper_audit_tmp.lean:3:2: error: Tactic `decide` proved that the proposition

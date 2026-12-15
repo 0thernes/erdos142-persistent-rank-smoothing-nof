@@ -1,0 +1,24 @@
+import RankSmoothingNOF
+
+/-! Axiom audit for all flagship theorems of Pillar 12 (`RankSmoothingNOF`). -/
+
+#print axioms RankSmoothingNOF.PersistentRank.blockTri_inv_and_preserve
+#print axioms RankSmoothingNOF.PersistentRank.persistent_conservation
+#print axioms RankSmoothingNOF.PersistentRank.persistent_horizon
+#print axioms RankSmoothingNOF.PersistentRank.resetExp_rec
+#print axioms RankSmoothingNOF.PersistentRank.reset_vs_persistent_exp_gap
+#print axioms RankSmoothingNOF.PersistentRank.degree_majorant
+#print axioms RankSmoothingNOF.PersistentRank.degree_exact_diff
+#print axioms RankSmoothingNOF.PersistentRank.persistent_iterated_degree_savings
+#print axioms RankSmoothingNOF.SmoothingLadder.bernoulli_rat
+#print axioms RankSmoothingNOF.SmoothingLadder.ratPow_archimedean
+#print axioms RankSmoothingNOF.SmoothingLadder.pop_vertex_ladder_to_one_fifth
+#print axioms RankSmoothingNOF.SmoothingLadder.repeated_smoothing_ladder_and_chang_wall
+#print axioms RankSmoothingNOF.SmoothingLadder.chang_L4_floor_and_ghost_collapse
+#print axioms RankSmoothingNOF.SmoothingLadder.multi_zone_entropy_drift
+#print axioms RankSmoothingNOF.NOFAndMahaney.cfl_nof_slices_corner_free
+#print axioms RankSmoothingNOF.NOFAndMahaney.cfl_nof_lower_bound_and_transfer
+#print axioms RankSmoothingNOF.NOFAndMahaney.nofProtocolFrom3APColoring
+#print axioms RankSmoothingNOF.NOFAndMahaney.threeAPFree_to_cornerFree
+#print axioms RankSmoothingNOF.NOFAndMahaney.mahaney_tally_quadratic_sparsity
+#print axioms RankSmoothingNOF.NOFAndMahaney.effective_delta02_limit_unique

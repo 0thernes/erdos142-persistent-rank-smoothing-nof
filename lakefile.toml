@@ -1,0 +1,7 @@
+name = "RankSmoothingNOF"
+version = "1.0.0"
+defaultTargets = ["RankSmoothingNOF"]
+
+[[lean_lib]]
+name = "RankSmoothingNOF"
+moreLeanArgs = ["-DautoImplicit=false"]

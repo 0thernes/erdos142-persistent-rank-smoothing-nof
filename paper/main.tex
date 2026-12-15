@@ -1,0 +1,260 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\def\UrlBreaks{\do\_\do\.\do\/\do\-}
+\newcommand{\id}[1]{\nolinkurl{#1}}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+
+\title[Persistent Rank Conservation, Smoothing Ladders, and the 3-Party NOF Portal]{%
+Persistent Rational Value-Space Conservation, Recursive Repeated-Smoothing Ladders\\
+Toward the $1/4$ Chang Wall, the 3-Party NOF \texttt{Exactly-$N$} Portal,\\
+and Mahaney Unary Tally Sparsity}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 15, 2026}
+
+\subjclass[2020]{Primary 11B25; Secondary 68Q15, 68Q17, 05D10, 68V20}
+\keywords{Erd\H{o}s Problem \#142, persistent rank conservation, repeated smoothing, Chang wall, number-on-forehead communication complexity, Mahaney sparsity, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+We resolve Anomalies~\#02, \#13, \#36, and~\#38 of the High-Strangeness Frontier of Erd\H{o}s
+Problem~\#142 in a standalone, zero-Mathlib Lean~4.35.0 formalization (\texttt{RankSmoothingNOF}),
+unifying higher-$k$ polynomial rank bookkeeping, recursive $r_3(N)$ smoothing hierarchies,
+multi-party communication complexity, and structural sparsity barriers:
+\begin{enumerate}
+  \item \textbf{Persistent Rank Conservation and Exponential Collapse (Theorem~\ref{thm:persist}):}
+  Formalizing exact block-triangular inversion (\id{blockTri_inv_and_preserve}) and arbitrary
+  persistent traces \id{Run}$(D, l, f, w, a, c)$, we prove $a + \mathrm{excess}(l) = w = c + \sum l$,
+  $a = c + |l|$, $|l| \le f$, and $w \le D f$ (\id{persistent_conservation}), yielding
+  $\max(a, c) \le D T d_0$ (\id{persistent_horizon}). Against the reset exponent
+  $\mathrm{resetExp}(a, D) = (a + 2)2^{D-1} - 1$, this certifies an exact exponential collapse
+  $(a + 2)(2^{D-1} - 1)$ for all $D \ge 2$ ($7$ vs.\ $1$ at $D=3, a=0$;
+  \id{reset_vs_persistent_exp_gap}) and iterated degree savings $(D-1)b^{D+1}$ and
+  $(a+2)(2^{D-1}-1)b^{D+1}$ (\id{persistent_iterated_degree_savings}).
+
+  \item \textbf{Recursive Smoothing Ladders and the Hard $1/4$ Chang Wall (Theorem~\ref{thm:smooth}):}
+  With Bernoulli-proved Archimedean convergence on $\Q$, we formalize the $r$-tier popular-vertex
+  ladder $\theta^{\mathrm{pop}}_r = (5 + (2/3)^r)^{-1}$ ($1/6 \to 3/17 \to 9/49 > 2/11 \uparrow 1/5$)
+  and the repeated-smoothing ladder $\theta^{\mathrm{sm}}_r = (4 + 2(5/6)^r)^{-1}$
+  ($1/6 \to 3/17 \to 18/97 \to 108/557 \to 648/3217 > 1/5 \uparrow 1/4$), proving strict
+  monotonicity, the universal wall $\theta^{\mathrm{sm}}_r < 1/4$ for all finite $r$,
+  unbreachability of the $L^4$ Chang floor $1 + c_1 L^4 + c_2 L^5 / b > c_1 L^4$, the $k=17$
+  ghost collapse, and an arbitrary $m$-zone nested entropy drift theorem (\id{multi_zone_entropy_drift}).
+
+  \item \textbf{3-Party NOF \texttt{Exactly-$N$} Portal and \texttt{E142-X-413} Transfer (Theorem~\ref{thm:nof}):}
+  Every $c$-bit deterministic 3-party NOF protocol deciding $x + y + z = 2M$ induces corner-free
+  accepting slices covering $[0, M)^2$ (\id{cfl_nof_slices_corner_free}), forcing $M^2 \le 2^c R$
+  and $R \cdot 2^L \le M^2 \implies c \ge L$ (\id{cfl_nof_lower_bound_and_transfer}). Conversely,
+  any $3$-AP-free $K$-coloring of $\{0,\dots,3N\}$ ($K \le 2^c$) yields an explicit $c$-bit 3-party
+  NOF protocol for $x + y + z = N$ via $(x+2y, N+y-z, 2N-x-2z)$ (\id{nofProtocolFrom3APColoring}).
+
+  \item \textbf{Mahaney Quadratic Sparsity and $\Delta^0_2$ Limit Uniqueness (Theorem~\ref{thm:mahaney}):}
+  For any $r(N) \le N$, the unary tally language $\{(1^N, 1^m) : m \le r(N)\}$ has at most
+  $\lfloor L/2 \rfloor + 1$ YES-instances at length $L$ and at most $(L+1)(L+2)/2$ of length
+  $\le L$ ($< 2^L$ for all $L \ge 10$; \id{mahaney_tally_quadratic_sparsity}), alongside effective
+  modulus uniqueness for $\Delta^0_2$ limits (\id{effective_delta02_limit_unique}).
+\end{enumerate}
+
+\noindent\textbf{Status notice.} Preprint (not peer reviewed). Erd\H{o}s Problem~\#142 remains
+\emph{open}; this work formalizes rank-bookkeeping laws, exponent-ladder barriers,
+communication reductions, and sparsity theorems rather than proving new bounds on $r_k(N)$.
+\end{abstract}
+
+\maketitle
+
+\section{Persistent Rational Value-Space Conservation (Anomaly~\#13)}
+
+In higher-$k$ quasipolynomial Szemer\'edi frameworks operating on weighted triangular polynomial
+cells (weights $1 \le h \le D$), resetting retained rational subspaces $W_h$ after each rank cut
+causes the worst-case ambient dimension exponent to obey the doubling recurrence
+$\mathrm{resetExp}(a, 1) = a + 1$, $\mathrm{resetExp}(a, D + 1) = 2\,\mathrm{resetExp}(a, D) + 1$,
+whose closed form is $(a + 2) 2^{D-1} - 1$ (\id{resetExp_rec}). Retaining old rational subspaces
+across root compressions via invertible block-triangular transformations
+$T = \bigl(\begin{smallmatrix}1 & 0 \\ b & l\end{smallmatrix}\bigr)$ (\id{blockTri_inv_and_preserve})
+replaces that exponential growth with an exact conservation invariant:
+
+\begin{theorem}[Persistent Conservation, Horizon, and Exponential Collapse]
+\label{thm:persist}
+Every finite trace \id{Run}$(D, l, f, w, a, c)$ of fresh births, coordinate permutations, rank
+cuts, and terminal stops (\id{persistent_conservation}, \id{persistent_horizon},
+\id{reset_vs_persistent_exp_gap}, \id{persistent_iterated_degree_savings}) satisfies
+\[
+  a + \sum_{h \in l} (h - 1) \;=\; w \;=\; c + \sum_{h \in l} h, \qquad
+  a \;=\; c + |l|, \qquad |l| \le f, \qquad w \le D f.
+\]
+Under a birth budget $f \le T d_0$, $\max(a, c) \le D T d_0$ and $c \le a \le c + f$. Moreover,
+for every $D \ge 2$, $a \ge 0$, and width parameter $b \ge 1$:
+\begin{enumerate}
+  \item $\mathrm{resetExp}(a, D) - (a + 1) = (a + 2)(2^{D-1} - 1) \ge 2^D - 2 > 0$,
+        with $\mathrm{resetExp}(0, 3) = 7$ versus persistent $1$.
+  \item Under the iterated width recursion $\mathrm{degree}(b, x, 0) = x$,
+        $\mathrm{degree}(b, x, n+1) = 1 + b\,\mathrm{degree}(b, x, n)$,
+        $\mathrm{degree}(b, y, n) - \mathrm{degree}(b, x, n) = (y - x) b^n$ (\id{degree_exact_diff}),
+        yielding exact savings $(D - 1) b^{D+1}$ over linear reset $a + D$ and
+        $(a + 2)(2^{D-1} - 1) b^{D+1}$ over full exponential reset.
+\end{enumerate}
+\end{theorem}
+
+\section{Recursive Smoothing Ladders and the Universal $1/4$ Chang Wall (Anomaly~\#38)}
+
+Why did one layer of popular-vertex replacement in \texttt{Expansion.tex} lift Raghavan's $1/6$
+exponent to $3/17 = 1/(6 - 1/3)$, while repeated smoothing approaches $1/4$ without crossing it?
+We isolate both exact algebraic hierarchies in \texttt{RankSmoothingNOF/SmoothingLadder.lean}:
+
+\begin{theorem}[Dual Smoothing Ladders, Hard $1/4$ Chang Wall, and Multi-Zone Drift]
+\label{thm:smooth}
+Define $\theta^{\mathrm{pop}}_r = \bigl(5 + (2/3)^r\bigr)^{-1}$ (solving the tier-balancing
+recursion $\beta_{r+1} = (1 + 2\beta_r)/3$) and $\theta^{\mathrm{sm}}_r = \bigl(4 + 2(5/6)^r\bigr)^{-1}$
+(\id{pop_vertex_ladder_to_one_fifth}--\id{multi_zone_entropy_drift}).
+\begin{enumerate}
+  \item Both ladders start at $\theta_0 = 1/6$ and $\theta_1 = 3/17$, strictly increase for all
+        $r \in \N$, surpass $2/11$ already at $r = 2$ ($\theta^{\mathrm{pop}}_2 = 9/49$,
+        $\theta^{\mathrm{sm}}_2 = 18/97$), and obey universal hard walls
+        $\theta^{\mathrm{pop}}_r < 1/5$ and $\theta^{\mathrm{sm}}_r < 1/4$ for every finite $r$,
+        converging to $1/5$ and $1/4$ respectively via Bernoulli's inequality on $\Q$.
+  \item At $r = 4$, $\theta^{\mathrm{sm}}_4 = 648/3217 > 1/5 = \beta_{17}$ ($2^4 < 17 \le 2^5$),
+        collapsing the adjacent-length ratio ghost $r_j/r_{j+1} \to 0$ strictly into $j \in [3, 16]$.
+  \item For every $L \ge 1$ and $b, c_1, c_2 > 0$, the composite rank bound
+        $d_{\mathrm{eff}}(L, b) = 1 + c_1 L^4 + c_2 L^5/b > c_1 L^4$ unconditionally, showing why
+        heavy-mass smoothing alone cannot breach the $L^4$ small-mass Chang term; additionally
+        $164 \cdot 3 = 492 < 493 = 29 \cdot 17$.
+  \item For any finite multi-zone nested entropy trace \id{MultiZoneTrace}$(H, \delta, W, h, k)$
+        with cumulative move cost $W$ and $\delta > 0$, $10\max(h, k) \le H + 10 W$; whenever
+        $256 W \le 15 H$, the global ceiling $2560\max(h, k) \le 406 H$ persists across arbitrarily
+        many zones.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact rational milestones of the popular-vertex ($\uparrow 1/5$) and repeated-smoothing ($\uparrow 1/4$) ladders.}
+\label{tab:ladders}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Level $r$ & $\theta^{\mathrm{pop}}_r$ & Decimal & $\theta^{\mathrm{sm}}_r$ & Decimal & Benchmark Relation \\
+\midrule
+0 & $1/6$      & $0.1667$ & $1/6$        & $0.1667$ & Raghavan (2025) baseline \\
+1 & $3/17$     & $0.1765$ & $3/17$       & $0.1765$ & \texttt{Expansion.tex} 1-layer replacement \\
+2 & $9/49$     & $0.1837$ & $18/97$      & $0.1856$ & Both exceed $2/11 \approx 0.1818$ \\
+3 & $27/143$   & $0.1888$ & $108/557$    & $0.1939$ & Below $1/5$ \\
+4 & $81/421$   & $0.1924$ & $648/3217$   & $0.2014$ & $\theta^{\mathrm{sm}}_4 > \beta_{17} = 1/5$ (ghost $\subseteq [3,16]$) \\
+$\infty$ & $\uparrow 1/5$ & $0.2000$ & $\uparrow 1/4$ & $0.2500$ & Universal hard walls \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{The 3-Party NOF \texttt{Exactly-$N$} Portal and Mahaney Sparsity (Anomalies~\#36 \& \#02)}
+
+Let \id{NOFProtocol3}$(B, T, c)$ denote a $c$-bit deterministic 3-party Number-on-Forehead
+cylinder-intersection protocol deciding $x + y + z = T$ on $\{0,\dots,B-1\}^3$ via predicates
+$A_t(y, z)$ (Alice), $B_t(x, z)$ (Bob), and $C_t(x, y)$ (Charlie).
+
+\begin{theorem}[Chandra--Furst--Lipton Lower Bound, \texttt{E142-X-413} Transfer, and Exact 3-AP Converse]
+\label{thm:nof}
+The following two-way equivalence holds (\id{cfl_nof_slices_corner_free}--\id{threeAPFree_to_cornerFree}):
+\begin{enumerate}
+  \item \textbf{Lower Bound and Transfer:} For every protocol $P \in \mathrm{NOFProtocol3}(2M+1, 2M, c)$,
+        each accepting slice $S_t = \{(x, y) \in [0, M)^2 : A_t(y, 2M-x-y) \land B_t(x, 2M-x-y) \land C_t(x, y)\}$
+        is strictly corner-free (via the phantom triple $(x, y, 2M-x-y-d)$). If every corner-free
+        subset of $[0, M)^2$ has cardinality $\le R$, then $M^2 \le 2^c R$; whenever $0 < R$ and
+        $R \cdot 2^L \le M^2$, necessarily $c \ge L$.
+  \item \textbf{Exact 3-AP-Free Converse (Behrend/Deldor14 Portal):} Given any $3$-AP-free
+        $K$-coloring $\mathrm{col} : \{0,\dots,3N\} \to \{0,\dots,K-1\}$ with $K \le 2^c$, the
+        cylinder intersection $A_t(y, z) \equiv [\mathrm{col}(N+y-z)=t]$,
+        $B_t(x, z) \equiv [\mathrm{col}(2N-x-2z)=t]$, $C_t(x, y) \equiv [\mathrm{col}(x+2y)=t]$
+        decides $x + y + z = N$ exactly in $c$ bits, because $(x+2y,\, N+y-z,\, 2N-x-2z)$ is an
+        exact $3$-AP of step $\Delta = N - (x+y+z)$.
+  \item \textbf{3-AP-to-Corner Embedding:} Every $3$-AP-free set $P \subseteq \N$ induces the
+        strictly corner-free set $\{(x, y) : P(x + 2y)\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Mahaney Quadratic Sparsity and Effective $\Delta^0_2$ Limit Uniqueness]
+\label{thm:mahaney}
+For every $r : \N \to \N$ with $r(N) \le N$ and every $L \in \N$
+(\id{mahaney_tally_quadratic_sparsity}, \id{effective_delta02_limit_unique}):
+\begin{enumerate}
+  \item At exact unary length $L = N + m$, at most $\lfloor L/2 \rfloor + 1$ pairs satisfy $m \le r(N)$.
+  \item Across all lengths $\le L$, the cumulative YES-count is at most $(L+1)(L+2)/2$, which is
+        strictly $< 2^L$ for all $L \ge 10$, confirming Mahaney's (1982) sparsity hypothesis for
+        $L_{\mathrm{tally}} = \{(1^N, 1^m) : m \le r_3(N)\}$.
+  \item Any rational sequence $a : \N \to \Q$ converging to $L_1, L_2 \in \Q$ with explicit moduli
+        $M_1, M_2$ obeys $L_1 = L_2$ with constructive rational error bound $|a(M_1(k)) - L_1| \le 1/(k+1)$.
+\end{enumerate}
+\end{theorem}
+
+\section{Verification Boundaries and Reproducibility}
+
+All $20$ flagship theorems in \texttt{RankSmoothingNOF} compile cleanly in standalone Lean~4.35.0
+(\texttt{-DautoImplicit=false}, \texttt{-DwarningAsError=true}) with zero \texttt{sorry}, zero
+\texttt{native\_decide}, and axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}
+(with $7$ theorems using zero \texttt{Classical.choice}). Independent audits pass
+\texttt{leanchecker --fresh RankSmoothingNOF}, \texttt{leanexport} $\to$ \texttt{nanoda\_bin 0.4.19},
+a live negative tamper test rejecting $\mathrm{resetExp}(0, 3) = 6$, and an independent Python
+oracle (\texttt{scripts/verify\_rank\_smoothing\_nof\_oracle.py}).
+
+\begin{table}[htbp]
+\centering
+\caption{Verification boundaries for \texttt{RankSmoothingNOF}.}
+\label{tab:bounds12}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\toprule
+Claim & Machine Witness & Trust Boundary \\
+\midrule
+Block-triangular inversion, conservation, exponential collapse & \id{PersistentRank.*} & Lean~4 + \texttt{nanoda\_bin} \\
+$1/5$ and $1/4$ smoothing ladders, $L^4$ Chang floor, multi-zone drift & \id{SmoothingLadder.*} & Lean~4 + \texttt{nanoda\_bin} \\
+3-party NOF $\leftrightarrow$ corners / 3-APs + \texttt{E142-X-413} transfer & \id{cfl_nof_*}--\id{threeAPFree_to_cornerFree} & Lean~4 + \texttt{nanoda\_bin} \\
+Mahaney quadratic tally sparsity + effective $\Delta^0_2$ uniqueness & \id{mahaney_tally_quadratic_sparsity}, \id{effective_delta02_limit_unique} & Lean~4 + \texttt{nanoda\_bin} \\
+Exhaustive NOF protocol verification ($N=1..9$) \& ladder oracle & \id{verify_rank_smoothing_nof_oracle.py} & Independent Python \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section*{Disclosure of AI Assistance and Provenance}
+This preprint was developed with AI-assisted proof engineering and typesetting, with every
+formal theorem independently certified by the Lean~4.35.0 kernel, \texttt{leanchecker --fresh},
+and the Rust kernel \texttt{nanoda\_bin 0.4.19}. Full source and cryptographic checksums are
+archived at \url{https://github.com/0thernes/erdos142-persistent-rank-smoothing-nof}.
+
+\begin{thebibliography}{9}
+\bibitem{CFL1983}
+A.~K.~Chandra, M.~L.~Furst, and R.~J.~Lipton, \emph{Multi-party protocols},
+Proc.\ 15th ACM STOC (1983), 94--99.
+\bibitem{Mahaney1982}
+S.~R.~Mahaney, \emph{Sparse complete sets for NP: solution of a conjecture of Berman and Hartmanis},
+J.\ Comput.\ System Sci.\ \textbf{25} (1982), 130--143.
+\bibitem{Raghavan2025}
+S.~Raghavan, \emph{Improved bounds for Roth's theorem} (and subquarter repeated-smoothing refinements),
+cf.\ Erd\H{o}s~\#142 High-Strangeness Frontier Anomalies~\#13 and~\#38.
+\end{thebibliography}
+
+\end{document}
