@@ -1,0 +1,35 @@
+{
+  "title": "Persistent Rational Value-Space Conservation, Recursive Repeated-Smoothing Ladders Toward the 1/4 Chang Wall, the 3-Party NOF Exactly-N Portal, and Mahaney Unary Tally Sparsity",
+  "upload_type": "software",
+  "description": "Persistent Rational Value-Space Conservation, Recursive Repeated-Smoothing Ladders Toward the 1/4 Chang Wall, the 3-Party NOF Exactly-N Portal, and Mahaney Unary Tally Sparsity. Standalone zero-Mathlib Lean 4.35.0 formalization (RankSmoothingNOF, 20 kernel-audited main theorems covering Erdős Problem #142 High-Strangeness Anomalies #02, #13, #36, and #38), verified by Lean 4.35.0 (-DwarningAsError=true), official leanchecker --fresh, independent Rust kernel nanoda_bin 0.4.19, live false-proposition tamper rejection, independent non-Lean computational oracle, and automated Ubuntu GitHub Actions CI. Includes frozen AMS-LaTeX white paper PDF, clean arXiv source bundle, SHA-256 checksum manifest, DigiCert RFC 3161 TSA timestamp, and Software Heritage archival snapshot (swh:1:snp:8a8878bcec1eccffba67349a55e1ba78e9feaae8). Authored by Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648; Independent Researcher, Spokane, Washington, USA). Transparent AI-assistance disclosure: AI-assisted mathematical exploration, Lean 4 proof engineering, oracle scripting, and LaTeX typesetting were conducted under human mathematical direction and independent multi-kernel verification. Preprint (not peer reviewed); Erdős Problem #142 remains strictly OPEN. Dual-licensed: Apache-2.0 (Lean proofs, scripts, manifests) and CC-BY-4.0 (manuscripts, PDFs, documentation).",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, Washington, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Erdos Problem 142",
+    "additive combinatorics",
+    "arithmetic progressions",
+    "Lean 4",
+    "zero-Mathlib",
+    "formal verification",
+    "RankSmoothingNOF"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/0thernes/erdos142-persistent-rank-smoothing-nof",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://archive.softwareheritage.org/swh:1:snp:8a8878bcec1eccffba67349a55e1ba78e9feaae8",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    }
+  ],
+  "version": "1.0.2"
+}
